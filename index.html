@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitKing00 - Showcase Your Talents & Earn Money</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --hover-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        nav a:hover {
+            color: var(--success);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #d0006f;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #2bb4e0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #4361ee, #3a0ca3);
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        /* Talent Categories */
+        .categories {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-img {
+            height: 150px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+        }
+        
+        .category-content {
+            padding: 1.5rem;
+        }
+        
+        .category-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .category-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0 1rem;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Talent Showcase */
+        .talent-showcase {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+        
+        .talent-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .talents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .talent-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s;
+        }
+        
+        .talent-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .talent-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .talent-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .talent-info h3 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .talent-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .talent-rating {
+            color: var(--warning);
+            margin-top: 0.3rem;
+        }
+        
+        .talent-body {
+            padding: 1.5rem;
+        }
+        
+        .talent-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-tag {
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        .talent-footer {
+            padding: 1rem 1.5rem;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .talent-price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        /* Employers Section */
+        .employers {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--secondary), #7209b7);
+            color: white;
+        }
+        
+        .employers-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .employers-text {
+            flex: 1;
+        }
+        
+        .employers-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .employers-features {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .employers-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .employers-features i {
+            color: var(--success);
+        }
+        
+        .employers-visual {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .job-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .job-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .job-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .job-level {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: var(--light);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        .level-beginner {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .level-intermediate {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .level-expert {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .employers-content {
+                flex-direction: column;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>BitKing00</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-search"></i> Discover</a></li>
+                        <li><a href="#"><i class="fas fa-briefcase"></i> For Employers</a></li>
+                        <li><a href="#"><i class="fas fa-dollar-sign"></i> Earnings</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> How It Works</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Log In</button>
+                    <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Showcase Your Talents & Get Paid For Your Skills</h1>
+                <p>Join BitKing00 - the premier platform where talented individuals connect with employers and earn money doing what they love. From beginners to experts, there's a place for everyone.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary"><i class="fas fa-rocket"></i> Showcase Your Talent</button>
+                    <button class="btn btn-success"><i class="fas fa-briefcase"></i> Hire Talent</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose BitKing00?</h2>
+                <p>Our platform offers unique features designed to help you succeed</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Earn Money</h3>
+                    <p>Get paid fairly for your skills and talents. Set your own rates or bid on projects.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Global Community</h3>
+                    <p>Connect with talented individuals and employers from around the world.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Skill Development</h3>
+                    <p>Access resources and courses to improve your skills and increase your earning potential.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payments</h3>
+                    <p>Our escrow system ensures you get paid for your work, with no payment delays.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Talent Categories -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore Talent Categories</h2>
+                <p>From creative arts to technical skills, find your niche</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-img" style="background-color: #4361ee;">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Design & Creative</h3>
+                        <p>Graphic design, illustration, UI/UX, and more</p>
+                        <button class="btn btn-outline" style="color: #4361ee; border-color: #4361ee;">Explore</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-color: #3a0ca3;">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Development & IT</h3>
+                        <p>Web development, software engineering, cybersecurity</p>
+                        <button class="btn btn-outline" style="color: #3a0ca3; border-color: #3a0ca3;">Explore</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-color: #f72585;">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Writing & Translation</h3>
+                        <p>Content writing, copywriting, translation services</p>
+                        <button class="btn btn-outline" style="color: #f72585; border-color: #f72585;">Explore</button>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-img" style="background-color: #4cc9f0;">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Video & Animation</h3>
+                        <p>Video editing, animation, motion graphics</p>
+                        <button class="btn btn-outline" style="color: #4cc9f0; border-color: #4cc9f0;">Explore</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How BitKing00 Works</h2>
+                <p>Simple steps to start earning from your talents</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Profile</h3>
+                    <p>Showcase your skills, portfolio, and set your rates</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Find Opportunities</h3>
+                    <p>Browse jobs or get discovered by employers</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Get Hired</h3>
+                    <p>Accept projects that match your skills and interests</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get Paid</h3>
+                    <p>Complete work and receive secure payments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Talent Showcase -->
+    <section class="talent-showcase">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Talents</h2>
+                <p>Discover amazing individuals showcasing their skills</p>
+            </div>
+            <div class="talent-filters">
+                <button class="filter-btn active">All</button>
+                <button class="filter-btn">Design</button>
+                <button class="filter-btn">Development</button>
+                <button class="filter-btn">Writing</button>
+                <button class="filter-btn">Music</button>
+                <button class="filter-btn">Photography</button>
+            </div>
+            <div class="talents-grid">
+                <div class="talent-card">
+                    <div class="talent-header">
+                        <div class="talent-avatar" style="background-color: #4361ee;">JD</div>
+                        <div class="talent-info">
+                            <h3>John Designer</h3>
+                            <p>UI/UX Designer</p>
+                            <div class="talent-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="talent-body">
+                        <p>Creating beautiful and functional user interfaces for web and mobile applications.</p>
+                        <div class="talent-skills">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Adobe XD</span>
+                            <span class="skill-tag">UI Design</span>
+                            <span class="skill-tag">Prototyping</span>
+                        </div>
+                    </div>
+                    <div class="talent-footer">
+                        <div class="talent-price">$45/hr</div>
+                        <button class="btn btn-primary">View Profile</button>
+                    </div>
+                </div>
+                <div class="talent-card">
+                    <div class="talent-header">
+                        <div class="talent-avatar" style="background-color: #f72585;">SD</div>
+                        <div class="talent-info">
+                            <h3>Sarah Developer</h3>
+                            <p>Full Stack Developer</p>
+                            <div class="talent-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="talent-body">
+                        <p>Building scalable web applications with modern technologies and best practices.</p>
+                        <div class="talent-skills">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="talent-footer">
+                        <div class="talent-price">$65/hr</div>
+                        <button class="btn btn-primary">View Profile</button>
+                    </div>
+                </div>
+                <div class="talent-card">
+                    <div class="talent-header">
+                        <div class="talent-avatar" style="background-color: #4cc9f0;">CW</div>
+                        <div class="talent-info">
+                            <h3>Chris Writer</h3>
+                            <p>Content Writer</p>
+                            <div class="talent-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>4.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="talent-body">
+                        <p>Crafting compelling content that engages readers and drives results for businesses.</p>
+                        <div class="talent-skills">
+                            <span class="skill-tag">SEO Writing</span>
+                            <span class="skill-tag">Blog Posts</span>
+                            <span class="skill-tag">Copywriting</span>
+                            <span class="skill-tag">Editing</span>
+                        </div>
+                    </div>
+                    <div class="talent-footer">
+                        <div class="talent-price">$35/hr</div>
+                        <button class="btn btn-primary">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employers Section -->
+    <section class="employers">
+        <div class="container">
+            <div class="employers-content">
+                <div class="employers-text">
+                    <h2>For Employers & Businesses</h2>
+                    <p>Find the perfect talent for your projects, from beginners to experts. Our platform makes it easy to connect with skilled individuals across various domains.</p>
+                    <ul class="employers-features">
+                        <li><i class="fas fa-check-circle"></i> Post job opportunities for specific skill levels</li>
+                        <li><i class="fas fa-check-circle"></i> Browse talent portfolios and ratings</li>
+                        <li><i class="fas fa-check-circle"></i> Secure payment and project management tools</li>
+                        <li><i class="fas fa-check-circle"></i> Direct messaging with candidates</li>
+                    </ul>
+                    <button class="btn btn-primary"><i class="fas fa-plus-circle"></i> Post a Job</button>
+                </div>
+                <div class="employers-visual">
+                    <h3 style="color: white; margin-bottom: 1.5rem;">Recent Job Postings</h3>
+                    <div class="job-card">
+                        <h3>UI/UX Designer Needed</h3>
+                        <div class="job-meta">
+                            <span><i class="fas fa-building"></i> TechSolutions Inc.</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+                        </div>
+                        <p>Looking for a talented UI/UX designer to redesign our mobile application...</p>
+                        <span class="job-level level-intermediate">Intermediate</span>
+                    </div>
+                    <div class="job-card">
+                        <h3>Content Writer for Blog</h3>
+                        <div class="job-meta">
+                            <span><i class="fas fa-building"></i> MarketingPro</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+                        </div>
+                        <p>Seeking a creative content writer to produce engaging blog posts on technology topics...</p>
+                        <span class="job-level level-beginner">Beginner Friendly</span>
+                    </div>
+                    <div class="job-card">
+                        <h3>Full Stack Developer</h3>
+                        <div class="job-meta">
+                            <span><i class="fas fa-building"></i> StartupXYZ</span>
+                            <span><i class="fas fa-map-marker-alt"></i> San Francisco / Remote</span>
+                        </div>
+                        <p>Join our growing team to build innovative web applications using modern technologies...</p>
+                        <span class="job-level level-expert">Expert Level</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Success Stories</h2>
+                <p>Hear from our talented community members</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "BitKing00 transformed my freelance career. I went from struggling to find clients to having a steady stream of projects that match my skills perfectly."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-color: #4361ee;">MJ</div>
+                        <div class="author-info">
+                            <h4>Michael Johnson</h4>
+                            <p>Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "As a small business owner, finding reliable talent was always a challenge. With BitKing00, I can quickly find skilled professionals for any project."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-color: #f72585;">SR</div>
+                        <div class="author-info">
+                            <h4>Sarah Roberts</h4>
+                            <p>Marketing Agency Owner</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "I started on BitKing00 as a beginner web developer, and through the platform's resources and opportunities, I've advanced to expert level in just two years."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-color: #4cc9f0;">AK</div>
+                        <div class="author-info">
+                            <h4>Alex Kim</h4>
+                            <p>Full Stack Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Showcase Your Talents?</h2>
+            <p>Join thousands of talented individuals who are already earning money doing what they love. Create your profile today and start your journey with BitKing00.</p>
+            <button class="btn btn-primary" style="background-color: var(--accent);"><i class="fas fa-rocket"></i> Get Started Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BitKing00</h3>
+                    <p>The premier platform for showcasing talents and connecting with opportunities worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>For Talents</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Create Profile</a></li>
+                        <li><a href="#">Find Work</a></li>
+                        <li><a href="#">Skill Development</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>For Employers</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Post a Job</a></li>
+                        <li><a href="#">Browse Talents</a></li>
+                        <li><a href="#">Enterprise Solutions</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 BitKing00. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple interactivity for the talent filters
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // In a real application, this would filter the talent cards
+                    // For this demo, we'll just log the filter
+                    console.log(`Filtering by: ${this.textContent}`);
+                });
+            });
+            
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.feature-card, .category-card, .talent-card, .testimonial-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
